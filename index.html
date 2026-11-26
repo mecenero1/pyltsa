@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7CFD8">
+<title>Пыльца — сайт магазина</title>
+<style>
+/* VOICE: спокойный, нежный, немного журнальный. IDEA: обложка цветочного журнала — огромное название, букет поверх букв, короткие подписи по краям.
+   PICTURE: рисованный букет, перекрывающий название. COLOUR: пионовый розовый на обложке, белые страницы, зелёный для действий, малиновый для ссылок.
+   TYPE: системная антиква для заголовков (New York на айфоне), системный гротеск для текста; без внешних шрифтов ради 152-ФЗ и скорости.
+   LAYOUT: обложка, витрина букетов вбок, конструктор, условия во вкладках, тонкие линии вместо плашек. */
+:root{color-scheme:light;--accent:#1F4A37;--ink:#2B1A20;--mut:#6B5560;--rule:#EAD5DB;--blush:#FFF4F6;--pink:#F7CFD8;--berry:#A8324F;--serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;--gut:clamp(16px,5vw,64px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+html.lock,html.lock body{overflow:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}p{margin:0}
+a{color:var(--ink)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button svg{pointer-events:none}
+a,button,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}:focus-visible{outline:3px solid #2E6BE6;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto}.sec{padding:clamp(48px,7vw,104px) var(--gut)}
+.h2{font-size:clamp(30px,3.8vw,48px)}.mut{color:var(--mut)}.small{font-size:15px}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(20px,3vw,36px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-a{background:var(--accent);color:#fff}.btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn-l{background:#FDECEF;color:var(--ink)}.btn-w{background:#fff;color:var(--ink)}
+.lnk{display:inline;padding:0;border:0;background:none;color:var(--berry);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.ib{width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);display:inline-grid;place-items:center;transition:transform .2s,opacity .2s}.ib:active{transform:scale(.9)}.ib:disabled{opacity:.3;cursor:not-allowed}.ib.l{background:#FDECEF}.ib.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.nl{flex:none;padding:10px 12px;font-weight:600;font-size:15px;text-decoration:none}
+.ft,.tab{flex:none;min-height:44px;padding:0 2px;margin-right:18px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);font-weight:600;font-size:16px;white-space:nowrap;transition:color .2s,border-color .2s}
+.ft[aria-pressed=true],.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.rowx{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rowx::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .2s}
+.chip[aria-pressed=true]{background:var(--ink);box-shadow:none;color:#fff}.sw{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(43,26,32,.15)}
+
+/* обложка */
+.hero{position:relative;overflow:hidden;background:var(--pink);padding:0 var(--gut) clamp(24px,4vw,44px)}
+.mast{position:relative;margin:0;text-align:center;font:500 clamp(92px,22vw,270px)/.8 var(--serif);letter-spacing:-.04em;color:#fff;white-space:nowrap;user-select:none;-webkit-user-select:none;padding-top:clamp(10px,2vw,24px)}
+.mast span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.stage{position:relative;display:grid;grid-template-columns:1fr minmax(0,440px) 1fr;align-items:center;gap:16px 28px;max-width:1200px;margin:clamp(-136px,-10vw,-40px) auto 0}
+.bq{position:relative;width:100%;justify-self:center}
+.cl{font-size:15px;line-height:1.35;font-weight:700;max-width:220px}.cl em{display:block;font:italic 400 18px/1.3 var(--serif);color:#6B3B4C}
+.cl-l{justify-self:end;text-align:right}.cl-r{justify-self:start}
+.cfoot{position:relative;max-width:1200px;margin:12px auto 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;border-top:1px solid rgba(43,26,32,.2);padding-top:20px}
+.cfoot h1{font-size:clamp(26px,3vw,40px);max-width:640px}
+
+/* витрина */
+.shelf{display:flex;gap:28px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(var(--gut),calc((100% - 1200px)/2)) 12px;scroll-padding-inline:max(var(--gut),calc((100% - 1200px)/2))}.shelf::-webkit-scrollbar{display:none}
+.item{flex:0 0 clamp(230px,23vw,286px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.ia{position:relative;aspect-ratio:1/1;border-bottom:1.5px solid var(--rule);margin-bottom:8px}
+.glow{position:absolute;left:12%;top:8%;width:76%;aspect-ratio:1/1;border-radius:50%}
+.art-in{position:absolute;left:5%;bottom:0;width:90%;aspect-ratio:1/1;transform-origin:50% 96%}
+.item h3{font-size:21px}.ds{font-size:14px;line-height:1.4}
+.ir{display:flex;align-items:center;gap:10px;margin-top:6px}.price{font-weight:700;font-size:17px;white-space:nowrap;margin-right:auto}
+.inc{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.add{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transition:transform .2s}.add:active{transform:scale(.9)}
+.badge{position:absolute;top:6px;left:0;font:italic 400 16px/1 var(--serif);color:var(--berry)}
+.fav{position:absolute;top:0;right:0;background:transparent;color:var(--berry)}.fav[aria-pressed=true] svg{fill:#D9547A}
+
+/* конструктор */
+.hd{position:absolute}.hd svg{display:block;width:100%;height:auto;overflow:visible}.pp{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}.grp{position:absolute;top:0;left:0;width:100%;height:100%}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}.row .ic{width:40px;height:40px;flex:none}.row .ic svg{display:block;width:100%;height:100%;overflow:visible}
+.num{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.f{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--rule);border-radius:14px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}select.f{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232B1A20' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px}
+.f:focus{border-color:var(--berry)}label{font-weight:600;font-size:15px}.fld{display:flex;flex-direction:column;gap:6px}
+.cbx{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.45}.cbx input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+
+/* условия */
+.drow{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}.drow b{white-space:nowrap;flex:none;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 64px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}.steps li{display:flex;gap:14px;align-items:baseline}
+.steps li>span{flex:none;width:22px;font:italic 400 22px/1 var(--serif);color:var(--berry)}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.ck li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.tip b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:4px}
+
+details{border-bottom:1px solid var(--rule)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:600;font-size:17px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font:400 28px/1 var(--serif);color:var(--berry);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}details p{padding-bottom:16px;color:#4A2E38}
+.ci{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--rule)}
+
+/* общие окна */
+.sway{transform-origin:50% 96%;will-change:transform;animation:sway 7s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.6deg)}}
+.rise{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translate3d(0,40px,0)}}
+.pop{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.petal{position:absolute;top:-40px;will-change:transform;animation:fall linear infinite}.petal>div{animation:drift ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate3d(0,1100px,0)}}@keyframes drift{from{transform:translate3d(-28px,0,0) rotate(-50deg)}to{transform:translate3d(28px,0,0) rotate(230deg)}}
+.veil{position:fixed;top:0;left:0;right:0;bottom:0;z-index:55;border:0;padding:0;background:rgba(43,26,32,.42);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.veil.open{opacity:1;visibility:visible;transition:opacity .35s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(440px,100%);display:flex;flex-direction:column;background:#fff;box-shadow:-24px 0 60px rgba(120,30,60,.18);transform:translate3d(100%,0,0);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.dbody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 24px 24px}
+.drawer h2{font-size:26px}
+.it{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule)}.th{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center}.th svg{width:46px;height:46px;overflow:visible}
+.del{margin-left:auto;min-height:44px;border:0;background:none;color:var(--berry);font-weight:600;font-size:15px;text-decoration:underline}
+.line{display:flex;justify-content:space-between;gap:12px}.line b,.nw{white-space:nowrap}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(43,26,32,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.modal.open{opacity:1;visibility:visible;transition:opacity .3s}.mpanel{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;background:#fff;border-radius:24px;transform:translate3d(0,24px,0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.modal.open .mpanel{transform:none}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule)}.mhead h2{font-size:22px}
+.mbody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px 24px;font-size:15px;line-height:1.55}.mbody h3{font-size:18px;margin:18px 0 6px}.mbody p{margin:0 0 8px}
+.tpl{background:#FFF6DA;border-radius:12px;padding:10px 12px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 14px 34px rgba(43,26,32,.3);opacity:0;visibility:hidden;transform:translate3d(-50%,140%,0);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .4s}
+.toast.show{opacity:1;visibility:visible;transform:translate3d(-50%,0,0);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}.toast span{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:#FDE3E9;overflow:hidden}.bar>div{height:100%;background:#D9547A;transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.req{font-size:14px;color:#DCE8E1;line-height:1.55}.fl{color:#fff;text-decoration:none;font-weight:600}
+
+@media(hover:hover){.btn:hover{transform:translate3d(0,-2px,0)}.btn-o:hover{background:var(--ink);color:#fff}.ft:hover,.tab:hover{color:var(--ink)}.chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}.nl:hover{color:var(--berry)}.fl:hover{color:#FFD465;text-decoration:underline}a:hover{color:var(--berry)}.item:hover .art-in{animation:sway 2.6s ease-in-out infinite}.add:hover{transform:scale(1.08)}}
+@media(max-width:820px){.hdr{position:static!important}.nav{order:3;flex-basis:100%!important;justify-content:flex-start!important;margin:0 -12px}}
+@media(max-width:700px){
+ .stage{grid-template-columns:1fr 1fr;grid-template-areas:"bq bq" "l r";gap:8px 16px}.bq{grid-area:bq;max-width:340px}.cl-l{grid-area:l;justify-self:start;text-align:left}.cl-r{grid-area:r;justify-self:end;text-align:right}
+ .cl{font-size:14px}.cl em{font-size:16px}.cfoot{padding-top:16px}.cfoot .btn{flex:1 1 140px}
+ .item{flex-basis:64vw}.shelf{gap:20px}#prev,#next{display:none}
+ .sub-pic{display:none}#noteOut{font-size:16px!important}.bqv{max-width:300px!important}
+ .map{aspect-ratio:2/1!important}
+}
+@media(max-width:520px){.petal:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petals{display:none}}
+</style>
+</head>
+<body>
+<div id="top">
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<g id="f-peony">
+<circle cx="4" cy="7" r="54" fill="#5A1530" opacity=".13"/>
+<g fill="currentColor"><circle cx="0" cy="-30" r="24"/><circle cx="26" cy="-15" r="24"/><circle cx="26" cy="15" r="24"/><circle cx="0" cy="30" r="24"/><circle cx="-26" cy="15" r="24"/><circle cx="-26" cy="-15" r="24"/><circle r="34"/></g>
+<g fill="#fff" opacity=".2"><circle cx="0" cy="-14" r="18"/><circle cx="14" cy="8" r="18"/><circle cx="-14" cy="8" r="18"/></g>
+<g fill="#fff" opacity=".28"><circle cx="-5" cy="-3" r="10"/><circle cx="6" cy="-2" r="9"/><circle cx="0" cy="7" r="9"/></g>
+<g fill="none" stroke="#5A1530" stroke-opacity=".2" stroke-width="2.4" stroke-linecap="round"><path d="M-36 -6Q-26 -30 -2 -34"/><path d="M36 4Q28 28 4 34"/><path d="M-30 18Q-16 30 0 28"/><path d="M-12 -14Q2 -22 14 -12"/><path d="M-10 10Q0 16 12 8"/></g>
+</g>
+<g id="f-rose">
+<circle cx="4" cy="6" r="44" fill="#5A1530" opacity=".13"/>
+<g fill="currentColor"><ellipse cx="-22" cy="12" rx="22" ry="18"/><ellipse cx="22" cy="12" rx="22" ry="18"/><ellipse cx="0" cy="22" rx="26" ry="18"/><circle r="38"/></g>
+<circle cy="-4" r="26" fill="#fff" opacity=".22"/>
+<path d="M-4 -2a5 5 0 1 1 9 2a11 11 0 1 1 -20 -4a18 18 0 1 1 34 6a26 26 0 1 1 -46 -10" fill="none" stroke="#4A0F26" stroke-opacity=".3" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="-14" cy="-20" rx="10" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 -14 -20)"/>
+</g>
+<g id="f-tulip">
+<path d="M0 12V60" stroke="#4E7B58" stroke-width="6" stroke-linecap="round"/>
+<path d="M2 44C12 30 26 26 34 28C28 40 16 46 2 48Z" fill="#5E9A68"/>
+<path d="M-28 -12C-30 -38 -22 -50 -16 -52L-6 -36L0 -52L6 -36L16 -52C22 -50 30 -38 28 -12C26 18 -26 18 -28 -12Z" fill="currentColor"/>
+<path d="M-10 -8C-14 -30 -6 -48 0 -54C6 -48 14 -30 10 -8C6 6 -6 6 -10 -8Z" fill="#fff" opacity=".28"/>
+<path d="M10 -34C20 -24 24 -6 20 6C16 12 10 14 6 15C12 0 14 -18 10 -34Z" fill="#5A1530" opacity=".1"/>
+</g>
+<g id="f-daisy">
+<circle cx="3" cy="5" r="46" fill="#5A1530" opacity=".08"/>
+<g fill="#fff" stroke="#E5D3D8" stroke-width="1.6"><ellipse cy="-30" rx="9" ry="19"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(30)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(60)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(90)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(120)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(150)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(180)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(210)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(240)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(270)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(300)"/><ellipse cy="-30" rx="9" ry="19" transform="rotate(330)"/></g>
+<circle r="15" fill="#FFC93C"/>
+<path d="M-15 0a15 15 0 0 0 30 0a15 11 0 0 1 -30 0z" fill="#E09A12" opacity=".45"/>
+<g fill="#B87A10" opacity=".6"><circle cx="-5" cy="-4" r="1.8"/><circle cx="4" cy="-6" r="1.8"/><circle cx="6" cy="2" r="1.8"/><circle cx="-2" cy="4" r="1.8"/><circle cx="-7" cy="3" r="1.5"/></g>
+</g>
+<g id="f-ranun">
+<circle cx="4" cy="6" r="46" fill="#5A1530" opacity=".13"/>
+<circle r="46" fill="currentColor"/>
+<g fill="#fff"><circle cy="-3" r="36" opacity=".12"/><circle cy="-6" r="26" opacity=".16"/><circle cy="-8" r="16" opacity=".2"/></g>
+<g fill="none" stroke="#4A0F26" stroke-opacity=".16" stroke-width="2.2"><circle r="40"/><circle cy="-3" r="32"/><circle cy="-6" r="23"/><circle cy="-8" r="14"/></g>
+<circle cy="-9" r="6" fill="#7E9A4E"/>
+</g>
+<g id="f-floret"><g fill="#fff" opacity=".6"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/></g><circle r="2" fill="#7F93B8"/></g>
+<g id="f-hydra">
+<circle cx="4" cy="6" r="48" fill="#1D2F4A" opacity=".12"/>
+<circle r="48" fill="currentColor"/>
+<use href="#f-floret" xlink:href="#f-floret" x="0" y="0"/><use href="#f-floret" xlink:href="#f-floret" x="-22" y="-20"/><use href="#f-floret" xlink:href="#f-floret" x="2" y="-30"/><use href="#f-floret" xlink:href="#f-floret" x="24" y="-16"/><use href="#f-floret" xlink:href="#f-floret" x="32" y="8"/><use href="#f-floret" xlink:href="#f-floret" x="16" y="28"/><use href="#f-floret" xlink:href="#f-floret" x="-8" y="30"/><use href="#f-floret" xlink:href="#f-floret" x="-30" y="14"/><use href="#f-floret" xlink:href="#f-floret" x="-34" y="-8"/><use href="#f-floret" xlink:href="#f-floret" x="14" y="-2"/>
+</g>
+<g id="f-gyps">
+<path d="M0 58V8M0 22L-26 -10M0 16L24 -18M0 30L-32 10M0 26L32 8M0 8L-8 -30M0 8L10 -36M-26 -10L-34 -22M24 -18L30 -32" fill="none" stroke="#7FA08A" stroke-width="2" stroke-linecap="round"/>
+<g fill="#fff" stroke="#DCCBD1" stroke-width="1.2"><circle cx="-26" cy="-10" r="6"/><circle cx="24" cy="-18" r="6"/><circle cx="-32" cy="10" r="5.5"/><circle cx="32" cy="8" r="5.5"/><circle cx="-8" cy="-30" r="6"/><circle cx="10" cy="-36" r="6"/><circle cx="-34" cy="-22" r="5"/><circle cx="30" cy="-32" r="5"/><circle cx="0" cy="-12" r="5"/><circle cx="-16" cy="-28" r="4.5"/><circle cx="18" cy="-4" r="4.5"/><circle cx="-14" cy="2" r="4.5"/></g>
+</g>
+<g id="f-cotton">
+<path d="M0 -44L12 -22L38 -30L28 -6L46 12L20 16L14 42L0 22L-14 42L-20 16L-46 12L-28 -6L-38 -30L-12 -22Z" fill="#7A5238"/>
+<g fill="#fff" stroke="#E2D6CF" stroke-width="1.6"><circle cx="-14" cy="-10" r="17"/><circle cx="14" cy="-10" r="17"/><circle cx="-12" cy="14" r="17"/><circle cx="12" cy="14" r="17"/><circle r="15"/></g>
+<g fill="#EFE6E0"><circle cx="-8" cy="-4" r="5"/><circle cx="10" cy="6" r="5"/></g>
+</g>
+<g id="f-euc">
+<path d="M0 60C-4 30 4 -10 0 -58" fill="none" stroke="#6E8F84" stroke-width="3" stroke-linecap="round"/>
+<g fill="#9DBDB0" stroke="#6E8F84" stroke-width="1.5"><circle cx="-12" cy="40" r="12"/><circle cx="12" cy="22" r="12"/><circle cx="-12" cy="4" r="11"/><circle cx="11" cy="-14" r="11"/><circle cx="-10" cy="-30" r="10"/><circle cx="9" cy="-44" r="9"/><circle cx="0" cy="-58" r="7"/></g>
+<g fill="#fff" opacity=".25"><circle cx="-15" cy="37" r="4"/><circle cx="9" cy="19" r="4"/><circle cx="-15" cy="1" r="3.5"/><circle cx="8" cy="-17" r="3.5"/></g>
+</g>
+<g id="f-leaf">
+<path d="M0 56C-24 20 -20 -30 0 -56C20 -30 24 20 0 56Z" fill="#3F7A55"/>
+<path d="M0 56C-24 20 -20 -30 0 -56Z" fill="#fff" opacity=".1"/>
+<path d="M0 52V-50" stroke="#2C5A3E" stroke-width="2"/>
+</g>
+</defs>
+</svg>
+
+<header class="hdr" style="position:-webkit-sticky;position:sticky;top:0;z-index:40;background:var(--pink)">
+<div class="wrap" style="padding:8px var(--gut);display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;max-width:1328px">
+<a href="#top" aria-label="Пыльца, на главную" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)">
+<svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><g fill="#D9547A"><circle cx="20" cy="10" r="8"/><circle cx="29.5" cy="17" r="8"/><circle cx="26" cy="28" r="8"/><circle cx="14" cy="28" r="8"/><circle cx="10.5" cy="17" r="8"/></g><circle cx="20" cy="20" r="6.5" fill="#FFD465"/></svg>
+<span style="font:500 22px/1 var(--serif)">Пыльца</span>
+</a>
+<nav class="nav rowx" aria-label="Разделы" style="flex:1 1 auto;justify-content:center;white-space:nowrap">
+<a class="nl" href="#catalog">Букеты</a><a class="nl" href="#builder">Собрать свой</a><a class="nl" href="#delivery">Доставка и оплата</a><a class="nl" href="#subscription">Подписка</a><a class="nl" href="#contacts">Контакты</a>
+</nav>
+<button class="btn btn-w" id="cartBtn" type="button" aria-label="Корзина" style="margin-left:auto;position:relative;min-height:44px;padding:0 16px;font-weight:600">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<span>Корзина</span>
+<span id="cartCount" hidden style="position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--berry);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center">0</span>
+</button>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+<div class="petals" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none">
+<div class="petal" style="left:6%;animation-duration:15s;animation-delay:-2s"><div style="animation-duration:3.2s;color:#F39CB2"><svg viewBox="0 0 20 24" width="15" height="18"><path d="M10 0C18 6 20 16 10 24C0 16 2 6 10 0Z" fill="currentColor"/></svg></div></div>
+<div class="petal" style="left:18%;animation-duration:19s;animation-delay:-9s"><div style="animation-duration:4s;color:#fff"><svg viewBox="0 0 20 24" width="12" height="15"><path d="M10 0C18 6 20 16 10 24C0 16 2 6 10 0Z" fill="currentColor"/></svg></div></div>
+<div class="petal" style="left:31%;animation-duration:13s;animation-delay:-5s"><div style="animation-duration:2.8s;color:#E6668A"><svg viewBox="0 0 20 24" width="14" height="17"><path d="M10 0C18 6 20 16 10 24C0 16 2 6 10 0Z" fill="currentColor"/></svg></div></div>
+<div class="petal" style="left:47%;animation-duration:21s;animation-delay:-3s"><div style="animation-duration:4.4s;color:#fff"><svg viewBox="0 0 20 24" width="16" height="19"><path d="M10 0C18 6 20 16 10 24C0 16 2 6 10 0Z" fill="currentColor"/></svg></div></div>
+<div class="petal" style="left:62%;animation-duration:16s;animation-delay:-12s"><div style="animation-duration:3.6s;color:#F39CB2"><svg viewBox="0 0 20 24" width="13" height="16"><path d="M10 0C18 6 20 16 10 24C0 16 2 6 10 0Z" fill="currentColor"/></svg></div></div>
+<div class="petal" style="left:74%;animation-duration:18s;animation-delay:-7s"><div style="animation-duration:3s;color:#FFB69A"><svg viewBox="0 0 20 24" width="14" height="17"><path d="M10 0C18 6 20 16 10 24C0 16 2 6 10 0Z" fill="currentColor"/></svg></div></div>
+</div>
+
+<p class="mast" aria-hidden="true"><span>П</span><span style="animation-delay:.06s">ы</span><span style="animation-delay:.12s">л</span><span style="animation-delay:.18s">ь</span><span style="animation-delay:.24s">ц</span><span style="animation-delay:.3s">а</span></p>
+
+<div class="stage">
+<p class="cl cl-l rise" style="animation-delay:.6s">Доставка за 2 часа<em>по Москве, с 9 до 22</em></p>
+<div class="bq rise" style="animation-delay:.25s">
+<div class="sway">
+<svg viewBox="0 0 600 620" role="img" aria-label="Букет из пионов, роз, тюльпанов и ромашек в крафтовой бумаге" style="display:block;width:100%;height:auto;overflow:visible">
+<polygon points="104,226 196,150 300,124 404,150 496,226 338,600 262,600" fill="#E9CBA4"/>
+<polygon points="104,226 196,150 300,124 300,600 262,600" fill="#000" opacity=".05"/>
+<polygon points="118,250 210,176 300,160 390,176 482,250 330,560 270,560" fill="#FBD9E1"/>
+<use href="#f-euc" xlink:href="#f-euc" transform="translate(168 300) rotate(-42) scale(1.5)"/>
+<use href="#f-euc" xlink:href="#f-euc" transform="translate(432 296) rotate(40) scale(1.5)"/>
+<use href="#f-euc" xlink:href="#f-euc" transform="translate(240 190) rotate(-14) scale(1.3)"/>
+<use href="#f-euc" xlink:href="#f-euc" transform="translate(372 186) rotate(18) scale(1.3)"/>
+<use href="#f-leaf" xlink:href="#f-leaf" transform="translate(146 360) rotate(-62) scale(1.1)"/>
+<use href="#f-leaf" xlink:href="#f-leaf" transform="translate(456 356) rotate(60) scale(1.1)"/>
+<use href="#f-gyps" xlink:href="#f-gyps" transform="translate(130 250) scale(.9)"/>
+<use href="#f-gyps" xlink:href="#f-gyps" transform="translate(470 246) scale(.9)"/>
+<g color="#F28FA6"><use href="#f-tulip" xlink:href="#f-tulip" transform="translate(176 196) rotate(-22) scale(1.05)"/></g>
+<g color="#FFE08A"><use href="#f-tulip" xlink:href="#f-tulip" transform="translate(426 190) rotate(20) scale(1.05)"/></g>
+<use href="#f-gyps" xlink:href="#f-gyps" transform="translate(300 96) scale(.85)"/>
+<g color="#FFB69A"><use href="#f-ranun" xlink:href="#f-ranun" transform="translate(300 150) scale(.95)"/></g>
+<g color="#D9547A"><use href="#f-rose" xlink:href="#f-rose" transform="translate(236 186)"/></g>
+<g color="#F8C6D2"><use href="#f-rose" xlink:href="#f-rose" transform="translate(366 182)"/></g>
+<g color="#F8C6D2"><use href="#f-peony" xlink:href="#f-peony" transform="translate(196 286) scale(1.08)"/></g>
+<g color="#FFB69A"><use href="#f-peony" xlink:href="#f-peony" transform="translate(406 282) scale(1.05)"/></g>
+<g color="#F39CB2"><use href="#f-peony" xlink:href="#f-peony" transform="translate(300 244) scale(1.3)"/></g>
+<use href="#f-daisy" xlink:href="#f-daisy" transform="translate(244 340) scale(.8)"/>
+<use href="#f-daisy" xlink:href="#f-daisy" transform="translate(360 338) scale(.75)"/>
+<g color="#D9547A"><use href="#f-rose" xlink:href="#f-rose" transform="translate(302 344) scale(.75)"/></g>
+<g stroke="#4E7B58" stroke-width="7" stroke-linecap="round"><path d="M284 590l-6 24M296 592l-2 24M306 592l2 24M318 590l6 24"/></g>
+<polygon points="140,336 300,378 460,336 342,600 258,600" fill="#D8AE7E"/>
+<polygon points="140,336 300,378 258,600" fill="#B98A58" opacity=".45"/>
+<path d="M140 336L300 378L460 336" fill="none" stroke="#B98A58" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#E6668A"><path d="M220 510H380L376 532H224Z"/><polygon points="292,528 266,594 280,588 290,600 304,530"/><polygon points="308,528 334,594 320,588 310,600 296,530"/><ellipse cx="268" cy="514" rx="34" ry="16" transform="rotate(-16 268 514)"/><ellipse cx="332" cy="514" rx="34" ry="16" transform="rotate(16 332 514)"/></g>
+<g fill="#C94E72"><ellipse cx="274" cy="516" rx="16" ry="7" transform="rotate(-16 274 516)"/><ellipse cx="326" cy="516" rx="16" ry="7" transform="rotate(16 326 516)"/></g>
+<rect x="286" y="504" width="28" height="26" rx="9" fill="#D9547A"/>
+</svg>
+</div>
+</div>
+<p class="cl cl-r rise" style="animation-delay:.7s">Фото букета<em>перед отправкой</em></p>
+</div>
+
+<div class="cfoot">
+<h1 id="h-hero">Свежие букеты с доставкой по Москве</h1>
+<div style="display:flex;flex-wrap:wrap;gap:10px;flex:0 1 auto">
+<a class="btn btn-a" href="#catalog">Выбрать букет</a>
+<a class="btn btn-o" href="#builder">Собрать свой</a>
+</div>
+</div>
+</section>
+
+<section id="catalog" aria-labelledby="h-cat" style="padding:clamp(48px,7vw,104px) 0">
+<div class="wrap" style="padding:0 var(--gut);max-width:1328px">
+<div class="shead" style="margin-bottom:12px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 id="h-cat" class="h2">Готовые букеты</h2>
+<p class="mut small">Закажите до 20:00, и мы привезём букет сегодня</p>
+</div>
+<div style="display:flex;gap:8px">
+<button class="ib o" id="prev" type="button" aria-label="Предыдущие букеты"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="ib o" id="next" type="button" aria-label="Следующие букеты"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<div id="filters" class="rowx" role="group" aria-label="Повод" style="margin-bottom:clamp(16px,2.5vw,28px)"></div>
+</div>
+<div class="shelf" id="shelf" role="region" aria-label="Готовые букеты, листайте вбок" tabindex="0"></div>
+<p class="wrap mut" style="font-size:14px;padding:clamp(12px,2vw,20px) var(--gut) 0;max-width:1328px">Цены в рублях. Рисунки показывают состав: живые цветы могут отличаться оттенком. Если цветка нет, согласуем замену до сборки.</p>
+</section>
+
+<section id="builder" class="sec" aria-labelledby="h-b" style="background:var(--blush)">
+<div class="wrap">
+<div class="shead">
+<h2 id="h-b" class="h2">Соберите свой</h2>
+<p class="mut small" style="max-width:440px">Выберите цветы и упаковку. Флорист проверит сочетание и позвонит, если что-то стоит заменить.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px clamp(32px,5vw,72px);align-items:center">
+<div style="flex:1 1 360px">
+<div class="bqv" style="position:relative;width:100%;max-width:500px;margin:0 auto;aspect-ratio:1/1">
+<div aria-hidden="true" style="position:absolute;left:50%;top:46%;width:82%;aspect-ratio:1/1;border-radius:50%;background:#FCE1E8;transform:translate(-50%,-50%)"></div>
+<div id="bqBox" role="img" aria-label="Ваш букет" style="position:absolute;left:8%;bottom:0;width:84%;aspect-ratio:1/1;color:#D9B48A;transition:color .4s">
+<svg class="pp" viewBox="0 0 100 100" aria-hidden="true"><polygon points="16,36 33,22 50,17 67,22 84,36 57,97 43,97" fill="currentColor"/><polygon points="16,36 33,22 50,17 67,22 84,36 57,97 43,97" fill="#fff" opacity=".4"/></svg>
+<div id="grps"></div>
+<svg class="pp" viewBox="0 0 100 100" aria-hidden="true"><polygon points="20,58 50,67 80,58 57,97 43,97" fill="currentColor"/><polygon points="20,58 50,67 43,97" fill="#000" opacity=".08"/><path d="M20 58L50 67L80 58" fill="none" stroke="#000" stroke-opacity=".1" stroke-width=".8"/><g id="bqRib" fill="#E6668A"><path d="M36.6 84H63.4L62.9 87.4H37.1Z"/><path d="M49 86.5L46 95.5L48 94.9L49.6 96.5ZM51 86.5L54 95.5L52 94.9L50.4 96.5Z"/><ellipse cx="45" cy="85.6" rx="5.2" ry="2.6" transform="rotate(-18 45 85.6)"/><ellipse cx="55" cy="85.6" rx="5.2" ry="2.6" transform="rotate(18 55 85.6)"/><circle cx="50" cy="86" r="1.8"/></g></svg>
+</div>
+<p id="bEmptyMsg" hidden style="position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);max-width:80%;text-align:center;font:italic 400 20px/1.3 var(--serif);color:var(--mut)">Добавьте цветы, и букет появится здесь</p>
+<div style="position:absolute;right:2%;bottom:6%;max-width:36%;transform:rotate(5deg);background:#fff;border-radius:6px;padding:8px 12px;box-shadow:0 10px 24px rgba(168,50,79,.14)">
+<p id="noteOut" style="font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.15;overflow-wrap:anywhere;color:#8A6E79">Ваш текст открытки</p>
+</div>
+</div>
+</div>
+
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:18px">
+<div id="rows" style="display:flex;flex-direction:column;border-top:1px solid var(--rule)"></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-weight:600">Упаковка</p>
+<div id="wraps" class="rowx" role="group" aria-label="Упаковка" style="gap:8px"></div>
+</div>
+<div class="fld">
+<label for="note">Текст открытки, бесплатно</label>
+<input class="f" id="note" type="text" maxlength="80" placeholder="Например: С днём рождения, мама!" autocomplete="off">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;padding-top:12px">
+<div style="display:flex;flex-direction:column;gap:4px;flex:1 1 200px">
+<span id="comp" class="mut" style="font-size:14px"></span>
+<span id="bTotal" style="font:500 34px/1.05 var(--serif);white-space:nowrap"></span>
+</div>
+<button class="btn btn-a" id="addCustom" type="button">Добавить в корзину</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="delivery" class="sec" aria-labelledby="h-d">
+<div class="wrap">
+<div class="shead" style="margin-bottom:8px"><h2 id="h-d" class="h2">Доставка, оплата и возврат</h2></div>
+<div class="rowx" id="tabs" role="tablist" aria-label="Условия заказа" style="border-bottom:1px solid var(--rule);margin-bottom:clamp(16px,2.5vw,28px)">
+<button class="tab" type="button" role="tab" id="t-del" aria-controls="p-del" aria-selected="true">Доставка</button>
+<button class="tab" type="button" role="tab" id="t-pay" aria-controls="p-pay" aria-selected="false" tabindex="-1">Оплата</button>
+<button class="tab" type="button" role="tab" id="t-ret" aria-controls="p-ret" aria-selected="false" tabindex="-1">Возврат</button>
+<button class="tab" type="button" role="tab" id="t-care" aria-controls="p-care" aria-selected="false" tabindex="-1">Уход за букетом</button>
+</div>
+
+<div role="tabpanel" id="p-del" aria-labelledby="t-del">
+<div class="cols">
+<div>
+<div class="drow" style="padding-top:0"><span>Самовывоз из мастерской</span><b>бесплатно</b></div>
+<div class="drow"><span>По Москве в пределах МКАД</span><b>390&nbsp;₽</b></div>
+<div class="drow"><span>В пределах МКАД при заказе от 5&nbsp;000&nbsp;₽</span><b>бесплатно</b></div>
+<div class="drow"><span>За МКАД, до 15 км</span><b>790&nbsp;₽</b></div>
+<div class="drow"><span>Срочно, в течение 2 часов</span><b>+500&nbsp;₽</b></div>
+</div>
+<ol class="steps">
+<li><span>1</span><p>Вы оформляете заказ, мы подтверждаем его и сообщаем номер</p></li>
+<li><span>2</span><p>Флорист собирает букет в день доставки</p></li>
+<li><span>3</span><p>Присылаем фото букета перед отправкой</p></li>
+<li><span>4</span><p>Курьер привозит его в выбранный двухчасовой интервал с 9:00 до 22:00</p></li>
+</ol>
+</div>
+</div>
+
+<div role="tabpanel" id="p-pay" aria-labelledby="t-pay" hidden>
+<ul class="ck" style="max-width:760px">
+<li style="padding-top:0">Картой или через СБП на сайте, после того как мы подтвердим заказ</li>
+<li>При самовывозе — картой или наличными в мастерской</li>
+<li>Электронный кассовый чек придёт по СМС на телефон из заказа</li>
+<li>Подписку оплачиваете за каждый месяц отдельно, автоматических списаний нет</li>
+</ul>
+</div>
+
+<div role="tabpanel" id="p-ret" aria-labelledby="t-ret" hidden>
+<ul class="ck" style="max-width:760px">
+<li style="padding-top:0">Отказаться от заказа можно в любой момент до передачи букета, мы вернём деньги полностью</li>
+<li>Если букет привезли увядшим, подмороженным или не того состава, сфотографируйте его и напишите нам: заменим букет или вернём деньги вместе со стоимостью доставки</li>
+<li>Деньги возвращаем в течение 10 дней тем же способом, которым вы платили</li>
+<li>Памятку о порядке и сроках возврата передаём вместе с букетом. Все условия — в <a class="lnk" href="#doc-offer" data-doc="offer">публичной оферте</a></li>
+</ul>
+</div>
+
+<div role="tabpanel" id="p-care" aria-labelledby="t-care" hidden>
+<div class="cols" style="gap:20px 64px">
+<p class="tip"><b>Подрежьте стебли</b>Острым ножом наискосок на 2–3 см перед тем, как поставить в воду.</p>
+<p class="tip"><b>Меняйте воду</b>Каждые 1–2 дня и ополаскивайте вазу: бактерии забивают стебли.</p>
+<p class="tip"><b>Уберите нижние листья</b>Всё, что окажется в воде, начнёт гнить.</p>
+<p class="tip"><b>Держите в прохладе</b>Подальше от батарей, солнца и фруктов: они выделяют этилен, и цветы вянут быстрее.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="subscription" class="sec" aria-labelledby="h-s" style="background:var(--blush);padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px clamp(32px,5vw,64px);align-items:center">
+<div class="sub-pic" style="flex:0 0 180px;position:relative">
+<svg viewBox="0 0 320 360" role="img" aria-label="Ваза с сезонным букетом" style="position:relative;display:block;width:100%;height:auto;overflow:visible">
+<ellipse cx="160" cy="342" rx="110" ry="12" fill="#F2B6C4" opacity=".7"/>
+<g stroke="#4E7B58" stroke-width="5" stroke-linecap="round" fill="none"><path d="M160 200C150 150 120 120 104 92"/><path d="M160 200C162 150 168 120 170 84"/><path d="M160 200C176 160 206 140 226 118"/><path d="M160 200C150 170 130 160 96 150"/><path d="M156 196L150 322M164 196L170 322M160 196V324"/></g>
+<use href="#f-euc" xlink:href="#f-euc" transform="translate(112 150) rotate(-50) scale(.9)"/>
+<use href="#f-euc" xlink:href="#f-euc" transform="translate(212 160) rotate(46) scale(.8)"/>
+<g color="#F28FA6"><use href="#f-tulip" xlink:href="#f-tulip" transform="translate(102 84) rotate(-24) scale(.85)"/></g>
+<g color="#FFB69A"><use href="#f-ranun" xlink:href="#f-ranun" transform="translate(228 112) scale(.7)"/></g>
+<g color="#F39CB2"><use href="#f-peony" xlink:href="#f-peony" transform="translate(166 96) scale(.95)"/></g>
+<use href="#f-daisy" xlink:href="#f-daisy" transform="translate(100 150) scale(.55)"/>
+<path d="M118 196h84c4 0 6 3 5 7-4 14-2 26 10 44 18 28 18 62-2 84-8 9-20 12-55 12s-47-3-55-12c-20-22-20-56-2-84 12-18 14-30 10-44-1-4 1-7 5-7z" fill="#CFE6EE" opacity=".75" stroke="#8FB9C8" stroke-width="3"/>
+<path d="M108 262c30 8 74 8 104 0 6 22 2 44-11 58-8 8-20 11-41 11s-33-3-41-11c-13-14-17-36-11-58z" fill="#9FD0E0" opacity=".55"/>
+<path d="M132 232c-10 18-12 44-2 64" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>
+</svg>
+</div>
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:10px">
+<h2 id="h-s" class="h2">Цветы по подписке</h2>
+<p class="mut small" style="max-width:520px">Сезонный букет от флориста для дома или офиса в один и тот же день недели. Доставка в пределах МКАД включена, пауза или отмена в любой момент.</p>
+<div id="plans" class="rowx" role="group" aria-label="Как часто привозить" style="gap:8px;margin-top:6px"></div>
+</div>
+<div style="flex:0 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px">
+<span id="planPrice" style="font:500 40px/1 var(--serif);white-space:nowrap"></span>
+<span id="planNote" class="mut" style="font-size:14px"></span>
+<button class="btn btn-a" id="addPlan" type="button">Добавить подписку</button>
+</div>
+</div>
+</section>
+
+<section id="contacts" class="sec" aria-labelledby="h-k">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 72px;align-items:start">
+<div id="faq">
+<h2 class="h2" style="margin-bottom:12px">Частые вопросы</h2>
+<div style="border-top:1px solid var(--rule)">
+<details><summary>Можно привезти к точному времени?</summary><p>Привозим в двухчасовой интервал. Если нужно к определённой минуте, напишите в комментарии: курьер позвонит заранее и подстроится.</p></details>
+<details><summary>Что, если получателя не будет дома?</summary><p>Курьер позвонит получателю и подождёт 15 минут. Если связаться не получится, согласуем с вами новое время доставки.</p></details>
+<details><summary>Можно отправить букет анонимно?</summary><p>Да. Укажите это в комментарии к заказу, и мы не назовём отправителя.</p></details>
+<details><summary>Букет будет как на картинке?</summary><p>Состав и размер совпадут. Живые цветы могут немного отличаться оттенком, а если какого-то цветка нет, мы согласуем замену с вами до сборки.</p></details>
+</div>
+</div>
+<div>
+<h2 id="h-k" class="h2" style="margin-bottom:12px">Мастерская</h2>
+<div class="map" style="position:relative;aspect-ratio:600/280;border-radius:20px;overflow:hidden;background:#F6EEF1;margin-bottom:4px">
+<svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема: мастерская у бульвара, рядом парк и река" style="position:absolute;top:0;left:0;width:100%;height:100%">
+<rect width="600" height="380" fill="#F6EEF1"/>
+<path d="M-20 300C120 250 200 330 340 290S540 220 620 260V400H-20Z" fill="#C9E3EC"/>
+<circle cx="140" cy="110" r="72" fill="#D5E8D4"/>
+<g fill="#B9D8B7"><circle cx="118" cy="96" r="16"/><circle cx="162" cy="124" r="20"/><circle cx="150" cy="78" r="12"/><circle cx="110" cy="138" r="10"/></g>
+<g stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"><path d="M-10 200H610"/><path d="M300 -10V250"/><path d="M460 -10L420 260"/><path d="M-10 40L250 186"/></g>
+<path d="M-10 200H610" stroke="#F2B6C4" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>
+<g fill="#fff" opacity=".75"><rect x="320" y="30" width="110" height="70" rx="10"/><rect x="320" y="118" width="74" height="60" rx="10"/><rect x="480" y="34" width="100" height="140" rx="10"/><rect x="20" y="226" width="130" height="36" rx="10"/><rect x="180" y="220" width="100" height="44" rx="10"/></g>
+<g transform="translate(372 190)"><ellipse cy="4" rx="16" ry="5" fill="#2B1A20" opacity=".15"/><path d="M0 0C-6 -10 -26 -26 -26 -46A26 26 0 0 1 26 -46C26 -26 6 -10 0 0Z" fill="#D9547A"/><circle cy="-46" r="10" fill="#fff"/></g>
+<g transform="translate(408 122)"><rect width="110" height="38" rx="19" fill="#2B1A20"/><text x="55" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#fff">Пыльца</text></g>
+</svg>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:28px">
+<div class="ci"><b>Цветочный бульвар, 7</b><span class="mut small">Москва, вход со двора</span></div>
+<div class="ci"><b>С 9:00 до 22:00</b><span class="mut small">ежедневно, самовывоз бесплатно</span></div>
+<div class="ci"><a href="tel:+79000000000" style="font-weight:700;text-decoration:none">+7 900 000-00-00</a><span class="mut small">звонки и сообщения</span></div>
+<div class="ci"><b style="overflow-wrap:anywhere">info@ваш-сайт.рф</b><span class="mut small">для претензий и запросов</span></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background:var(--accent);color:#fff;padding:36px var(--gut) 24px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 40px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font:500 30px/1 var(--serif)">Пыльца</span>
+<p class="req">ИП Фамилия Имя Отчество<br>ОГРНИП 000000000000000<br>ИНН 000000000000<br>Москва, Цветочный бульвар, 7<br>info@ваш-сайт.рф, +7 900 000-00-00</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+<p style="font-weight:700">Документы</p>
+<a class="lnk" href="#doc-offer" data-doc="offer" style="color:#fff;font-weight:500">Публичная оферта</a>
+<a class="lnk" href="#doc-policy" data-doc="policy" style="color:#fff;font-weight:500">Политика обработки персональных данных</a>
+<a class="lnk" href="#doc-consent" data-doc="consent" style="color:#fff;font-weight:500">Согласие на обработку персональных данных</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-weight:700">Разработка сайта</p>
+<a class="fl" href="https://t.me/mecenero" target="_blank" rel="noopener">@mecenero в Телеграме</a>
+<p class="req">Сайт не использует файлы куки и сервисы аналитики.</p>
+</div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.2);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:14px;color:#DCE8E1">
+<span>© 2026 Пыльца</span>
+<span>Демо-версия: реквизиты, цены, адрес и контакты указаны для примера</span>
+</div>
+</div>
+</footer>
+
+<button class="veil" id="veil" type="button" aria-label="Закрыть корзину"></button>
+<aside class="drawer" id="drawer" aria-label="Корзина">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--rule)">
+<h2 id="dTitle">Корзина</h2>
+<button class="ib l" id="dClose" type="button" aria-label="Закрыть корзину"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="dbody">
+<div id="vEmpty" style="text-align:center;padding:40px 8px;display:flex;flex-direction:column;align-items:center;gap:14px">
+<div style="width:120px;height:120px;border-radius:50%;background:#FDECEF;display:grid;place-items:center;color:#F8C6D2"><svg viewBox="-60 -60 120 120" aria-hidden="true" style="width:72px;height:72px;overflow:visible"><use href="#f-peony" xlink:href="#f-peony"/></svg></div>
+<p style="font-weight:800;font-size:19px">В корзине пока пусто</p>
+<p class="mut">Выберите готовый букет или соберите свой в конструкторе.</p>
+<a class="btn btn-a" href="#catalog">Перейти в каталог</a>
+</div>
+<div id="items" hidden></div>
+<form id="orderForm" hidden style="display:flex;flex-direction:column;gap:14px;padding-top:14px">
+<div class="fld"><label for="c-name">Ваше имя</label><input class="f" id="c-name" name="name" autocomplete="name" required></div>
+<div class="fld"><label for="c-phone">Телефон</label><input class="f" id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div>
+<div class="fld"><label for="c-addr">Адрес доставки</label><input class="f" id="c-addr" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира или «самовывоз»" required></div>
+<div class="fld"><label for="c-rcp">Получатель, если букет в подарок</label><input class="f" id="c-rcp" name="recipient" autocomplete="off" placeholder="Имя и телефон получателя"></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div class="fld" style="flex:1 1 140px"><label for="c-date">Дата</label><select class="f" id="c-date" name="date"><option>Сегодня</option><option>Завтра</option><option>Послезавтра</option></select></div>
+<div class="fld" style="flex:1 1 140px"><label for="c-time">Интервал</label><select class="f" id="c-time" name="time"><option>9:00–11:00</option><option>11:00–13:00</option><option>13:00–15:00</option><option>15:00–17:00</option><option>17:00–19:00</option><option>19:00–21:00</option><option>20:00–22:00</option></select></div>
+</div>
+<div class="fld"><label for="c-comment">Комментарий курьеру</label><textarea class="f" id="c-comment" name="comment" rows="2" placeholder="Например: позвонить получателю за 30 минут"></textarea></div>
+<label class="cbx"><input type="checkbox" name="pd" required><span>Даю <a class="lnk" href="#doc-consent" data-doc="consent">согласие на обработку персональных данных</a>. Как мы их обрабатываем, описано в <a class="lnk" href="#doc-policy" data-doc="policy">политике</a>.</span></label>
+<div class="line" style="font-weight:800;font-size:18px;padding-top:4px"><span>К оплате</span><span class="nw" id="fTotal"></span></div>
+<button class="btn btn-a" type="submit" style="width:100%">Подтвердить заказ</button>
+<p class="mut" style="font-size:13px;line-height:1.45">Нажимая «Подтвердить заказ», вы принимаете условия <a class="lnk" href="#doc-offer" data-doc="offer">публичной оферты</a>.</p>
+<button class="btn btn-l" id="backToCart" type="button" style="width:100%">Вернуться в корзину</button>
+</form>
+<div id="vDone" hidden style="text-align:center;padding:32px 8px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<div class="pop" style="width:88px;height:88px;border-radius:50%;background:#1F4A37;color:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+<p id="doneTitle" style="font:500 26px/1.2 var(--serif)">Спасибо!</p>
+<p>Номер заказа: <b id="orderNo"></b></p>
+<p style="font-size:15px;color:#4A2E38;background:#FFF6DA;border-radius:14px;padding:12px 14px">Это демо-версия сайта: заказ никуда не отправлен и данные не сохранены. На рабочем сайте здесь будет оплата, а флорист позвонит подтвердить заказ.</p>
+<button class="btn btn-a" id="finish" type="button">Вернуться к покупкам</button>
+</div>
+</div>
+<div id="dFoot" hidden style="padding:14px 24px 22px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;background:#fff">
+<span id="freeText" style="font-size:15px;font-weight:700"></span>
+<div class="bar"><div id="barFill"></div></div>
+<div class="line" style="padding-top:4px"><span class="mut">Букеты</span><span class="nw" id="subStr"></span></div>
+<div class="line"><span class="mut">Доставка в пределах МКАД</span><span class="nw" id="delivStr"></span></div>
+<div class="line" style="font-weight:800;font-size:20px"><span>Итого</span><span class="nw" id="totalStr"></span></div>
+<button class="btn btn-a" id="toCheckout" type="button" style="width:100%;margin-top:4px">Оформить заказ</button>
+</div>
+</aside>
+
+<div class="modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+<div class="mpanel">
+<div class="mhead"><h2 id="docTitle">Документ</h2><button class="ib l" id="docClose" type="button" aria-label="Закрыть документ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mbody" id="docBody"></div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+<span id="toastText"></span>
+<button class="btn" id="toastOpen" type="button" style="min-height:44px;padding:0 16px;font-size:14px;background:#FFD465;color:var(--ink)">Открыть корзину</button>
+</div>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+  const pl = (n, f) => { const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 1 : 2]; };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const H = { p: '#f-peony', r: '#f-rose', t: '#f-tulip', d: '#f-daisy', n: '#f-ranun', h: '#f-hydra', g: '#f-gyps', c: '#f-cotton', e: '#f-euc', l: '#f-leaf' };
+  const use = href => '<use href="' + href + '" xlink:href="' + href + '"/>';
+  const head = (h, pop) => '<div class="hd" style="left:' + h.l + '%;top:' + h.t + '%;width:' + h.w + '%;transform:translate(-50%,-50%) rotate(' + h.r + 'deg);color:' + h.c + '">' +
+    (pop ? '<div class="pop">' : '') + '<svg viewBox="-60 -60 120 120" aria-hidden="true">' + use(h.href) + '</svg>' + (pop ? '</div>' : '') + '</div>';
+  const BACK = '<svg class="pp" viewBox="0 0 100 100" aria-hidden="true"><polygon points="16,36 33,22 50,17 67,22 84,36 57,97 43,97" fill="currentColor"/><polygon points="16,36 33,22 50,17 67,22 84,36 57,97 43,97" fill="#fff" opacity=".4"/></svg>';
+  const FRONT = rib => '<svg class="pp" viewBox="0 0 100 100" aria-hidden="true"><polygon points="20,58 50,67 80,58 57,97 43,97" fill="currentColor"/><polygon points="20,58 50,67 43,97" fill="#000" opacity=".08"/><path d="M20 58L50 67L80 58" fill="none" stroke="#000" stroke-opacity=".1" stroke-width=".8"/><g fill="' + rib + '"><path d="M36.6 84H63.4L62.9 87.4H37.1Z"/><path d="M49 86.5L46 95.5L48 94.9L49.6 96.5ZM51 86.5L54 95.5L52 94.9L50.4 96.5Z"/><ellipse cx="45" cy="85.6" rx="5.2" ry="2.6" transform="rotate(-18 45 85.6)"/><ellipse cx="55" cy="85.6" rx="5.2" ry="2.6" transform="rotate(18 55 85.6)"/><circle cx="50" cy="86" r="1.8"/></g></svg>';
+  const HEART = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  const BAGPLUS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 11v6M9 14h6"/></svg>';
+  const MINUS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  const PLUS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  /* Каталог: позиции цветов в карточке (x%, y%, ширина%, поворот) */
+  const CS = [[20, 34, 18, -10], [80, 34, 18, 10], [50, 18, 24, 0], [33, 28, 26, -8], [67, 28, 26, 8], [50, 38, 30, 0], [28, 46, 26, -6], [72, 46, 26, 6], [40, 58, 20, 0], [60, 58, 20, 0]];
+  const CG = [[22, 38, 30, -36], [78, 38, 30, 36], [50, 14, 26, 0]];
+  const RAW = [
+    ['cloud', 'Пионовое облако', '7 пионов, эвкалипт, гипсофила, около 40 см', 6900, 'love bday wedding', '#F3B6C4', '#A8324F', '#FDECEF', 'Хит', ['#F39CB2', '#F8C6D2', '#FFDDE5'], 'g g p1 p0 p1 p0 p2 p0 p1 p2', 'e'],
+    ['field', 'Ромашковое поле', '19 ромашек, гипсофила, около 35 см', 2900, 'mom just', '#D9B48A', '#FFD465', '#FFF6DA', '', [], 'g g d d d d d d d d', 'l'],
+    ['tulips', 'Тюльпаны, 25 штук', 'тюльпаны трёх оттенков, около 45 см', 3900, 'mom just bday', '#EADFD8', '#E6668A', '#FDECEF', '', ['#F28FA6', '#FFB69A', '#F8C6D2'], 't0 t1 t2 t0 t1 t2 t0 t1 t2 t0', 'l'],
+    ['roses', 'Розовый сад', '11 кустовых роз, гипсофила, около 35 см', 5400, 'love mom', '#F3B6C4', '#A8324F', '#FFF0F3', '', ['#D9547A', '#F39CB2', '#F8C6D2'], 'g g r1 r0 r2 r0 r1 r2 r0 r1', 'e'],
+    ['wedding', 'Белое венчание', 'белые розы, гортензия, эвкалипт, около 40 см', 8900, 'wedding love', '#B9CFC2', '#FFFFFF', '#EEF4F0', '', ['#FFF7F5', '#DCE6F2', '#F8E1E7'], 'g g r0 r2 r0 h1 r0 r2 r0 r0', 'e'],
+    ['cozy', 'Ноябрьский уют', 'хлопок, ранункулюсы, эвкалипт, около 45 см', 4200, 'just mom', '#C9A27A', '#7A4E35', '#F6EAE2', 'Сезон', ['#E8A88C', '#F2C4B0'], 'g g c n0 c c n1 n0 c -', 'e'],
+    ['ranun', 'Ранункулюсы', '15 ранункулюсов, гипсофила, около 35 см', 7400, 'love bday', '#FFE3D6', '#E6668A', '#FFF3EC', '', ['#FFB69A', '#F39CB2', '#FFE08A', '#F8C6D2'], 'g g n3 n0 n1 n2 n1 n0 n3 n2', 'l'],
+    ['lemon', 'Лимонный пирог', 'жёлтые тюльпаны, ромашки, около 40 см', 3600, 'bday just', '#FFF0B3', '#5E8C4E', '#FFF9E2', '', ['#FFD24D', '#FFE08A'], 'd d t0 t1 t0 t1 d d d t0', 'l']
+  ];
+  const BQ = RAW.map(r => {
+    const toks = r[10].split(' ');
+    const heads = [];
+    if (r[11]) CG.forEach(s => heads.push({ href: H[r[11]], l: s[0], t: s[1], w: s[2], r: s[3], c: '#4E7B58' }));
+    toks.forEach((tk, i) => {
+      if (tk === '-') return;
+      const s = CS[i];
+      heads.push({ href: H[tk[0]], l: s[0], t: s[1], w: s[2], r: s[3], c: r[9][+tk[1] || 0] || '#FFFFFF' });
+    });
+    const m = toks[5];
+    return { id: r[0], name: r[1], desc: r[2], price: r[3], occ: r[4].split(' '), wrap: r[5], ribbon: r[6], bg: r[7], badge: r[8], heads: heads, th: H[m[0]], tc: r[9][+m[1] || 0] || '#FFFFFF' };
+  });
+  const OCC = [['all', 'Все'], ['love', 'Любимой'], ['mom', 'Маме'], ['bday', 'На день рождения'], ['just', 'Просто так'], ['wedding', 'На свадьбу']];
+
+  /* Конструктор */
+  const FL = [
+    { k: 'e', name: 'Эвкалипт', unit: '190 ₽ за ветку', price: 190, max: 5, href: '#f-euc', cols: ['#4E7B58'], forms: ['ветка эвкалипта', 'ветки эвкалипта', 'веток эвкалипта'] },
+    { k: 't', name: 'Тюльпан', unit: '180 ₽ за штуку', price: 180, max: 7, href: '#f-tulip', cols: ['#FFB69A', '#F28FA6', '#FFE08A'], forms: ['тюльпан', 'тюльпана', 'тюльпанов'] },
+    { k: 'p', name: 'Пион', unit: '590 ₽ за штуку', price: 590, max: 7, href: '#f-peony', cols: ['#F39CB2', '#F8C6D2', '#FFB69A'], forms: ['пион', 'пиона', 'пионов'] },
+    { k: 'r', name: 'Кустовая роза', unit: '250 ₽ за ветку', price: 250, max: 7, href: '#f-rose', cols: ['#D9547A', '#F8C6D2'], forms: ['кустовая роза', 'кустовые розы', 'кустовых роз'] },
+    { k: 'd', name: 'Ромашка', unit: '120 ₽ за штуку', price: 120, max: 7, href: '#f-daisy', cols: ['#FFFFFF'], forms: ['ромашка', 'ромашки', 'ромашек'] }
+  ];
+  const ORDER = ['p', 'r', 't', 'd', 'e'];
+  const byK = k => FL.find(x => x.k === k);
+  const SL = {
+    e: [[22, 32, 28, -36], [78, 32, 28, 36], [38, 16, 24, -14], [62, 16, 24, 14], [50, 8, 22, 0]],
+    t: [[36, 18, 20, -14], [64, 18, 20, 14], [22, 36, 20, -24], [78, 36, 20, 24], [50, 26, 20, 0], [12, 50, 18, -32], [88, 50, 18, 32]],
+    p: [[50, 38, 30, 0], [31, 42, 27, -8], [69, 42, 27, 8], [41, 24, 25, -4], [59, 24, 25, 6], [22, 55, 22, -10], [78, 55, 22, 10]],
+    r: [[40, 52, 21, -6], [60, 52, 21, 6], [50, 14, 19, 0], [27, 26, 19, -10], [73, 26, 19, 10], [50, 60, 19, 0], [14, 40, 17, -14]],
+    d: [[56, 32, 16, 0], [44, 32, 16, 0], [30, 12, 15, 0], [70, 12, 15, 0], [50, 4, 14, 0], [36, 62, 15, 0], [64, 62, 15, 0]]
+  };
+  const WRAPS = [
+    { k: 'kraft', name: 'Крафт', c: '#D9B48A', rib: '#E6668A', price: 0 },
+    { k: 'felt', name: 'Розовый фетр', c: '#F3B6C4', rib: '#A8324F', price: 250 },
+    { k: 'calka', name: 'Калька', c: '#E8DDD6', rib: '#E6668A', price: 200 },
+    { k: 'sage', name: 'Шалфей', c: '#B9CFC2', rib: '#FFFFFF', price: 250 }
+  ];
+  const PLANS = {
+    week: { name: 'Каждую неделю', note: 'в месяц, 4 букета по 2 700 ₽', price: 10800, n: '4 букета в месяц, оплата за месяц' },
+    two: { name: 'Раз в две недели', note: 'в месяц, 2 букета по 2 900 ₽', price: 5800, n: '2 букета в месяц, оплата за месяц' }
+  };
+
+  /* Документы: шаблоны, которые владелец сайта заполняет своими реквизитами */
+  const SELLER = 'индивидуальный предприниматель Фамилия Имя Отчество (ОГРНИП 000000000000000, ИНН 000000000000)';
+  const TPL = '<p class="tpl">Шаблон для демо-сайта. Перед запуском впишите свои реквизиты и проверьте текст с юристом.</p>';
+  const DOCS = {
+    offer: ['Публичная оферта', TPL +
+      '<h3>1. Общие положения</h3><p>1.1. ' + SELLER + ', далее — Продавец, предлагает заключить договор розничной купли-продажи цветов и букетов дистанционным способом на условиях этой оферты.</p>' +
+      '<p>1.2. Оферта публичная (ст. 437 Гражданского кодекса РФ). Акцептом считается оформление заказа на сайте или по телефону (ст. 438 ГК РФ).</p>' +
+      '<p>1.3. К отношениям сторон применяются Гражданский кодекс РФ, Закон РФ «О защите прав потребителей» и Правила продажи товаров по договору розничной купли-продажи, утверждённые постановлением Правительства РФ от 30.05.2026 № 657.</p>' +
+      '<h3>2. Товар</h3><p>2.1. Состав, примерный размер и цена букета указаны в его карточке. Изображения на сайте — рисунки: живые цветы могут отличаться оттенком и формой.</p><p>2.2. Если какого-то цветка нет в наличии, Продавец предлагает равноценную замену и согласует её с Покупателем до сборки.</p>' +
+      '<h3>3. Заказ</h3><p>3.1. Продавец подтверждает заказ по телефону или сообщением и сообщает его номер.</p>' +
+      '<h3>4. Цена и оплата</h3><p>4.1. Цены указаны в рублях. Стоимость доставки рассчитывается по тарифам, опубликованным на сайте, и показывается до подтверждения заказа.</p><p>4.2. Оплата — банковской картой или через СБП на сайте, при самовывозе также наличными. Кассовый чек направляется в электронном виде.</p>' +
+      '<h3>5. Доставка</h3><p>5.1. Доставка выполняется в выбранный Покупателем двухчасовой интервал с 9:00 до 22:00 по адресу и получателю, указанным в заказе.</p><p>5.2. Если получатель недоступен, курьер ждёт 15 минут, после чего Продавец согласует с Покупателем новое время доставки.</p>' +
+      '<h3>6. Отказ от заказа и возврат</h3><p>6.1. Покупатель вправе отказаться от заказа в любое время до передачи букета, а после передачи — в течение 7 дней на условиях ст. 26.1 Закона «О защите прав потребителей».</p>' +
+      '<p>6.2. Если букет ненадлежащего качества (например, увядший или подмороженный), Покупатель вправе по своему выбору потребовать замены, соразмерного уменьшения цены или возврата денег, включая стоимость доставки (ст. 18 Закона).</p>' +
+      '<p>6.3. Деньги возвращаются не позднее 10 дней со дня предъявления требования. Памятка о порядке и сроках возврата передаётся вместе с букетом.</p>' +
+      '<h3>7. Персональные данные</h3><p>Обрабатываются согласно Политике обработки персональных данных, на основании согласия Покупателя и для исполнения договора.</p>' +
+      '<h3>8. Претензии</h3><p>Претензии принимаются на почту info@ваш-сайт.рф и по адресу мастерской. Споры разрешаются по законодательству РФ, Покупатель вправе обратиться в суд по своему выбору (ст. 17 Закона).</p>' +
+      '<h3>9. Реквизиты</h3><p>ИП Фамилия Имя Отчество, ОГРНИП 000000000000000, ИНН 000000000000. Адрес: Москва, Цветочный бульвар, 7. Почта: info@ваш-сайт.рф. Телефон: +7 900 000-00-00.</p><p>Редакция от 26.11.2026.</p>'],
+    policy: ['Политика обработки персональных данных', TPL +
+      '<h3>1. Оператор</h3><p>Оператор — ' + SELLER + ', адрес: Москва, Цветочный бульвар, 7, почта: info@ваш-сайт.рф. Политика опубликована во исполнение ч. 2 ст. 18.1 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>' +
+      '<h3>2. Какие данные и зачем</h3><p>Покупатели: имя, телефон, адрес доставки, комментарий к заказу — чтобы оформить и доставить заказ, связаться по нему и направить кассовый чек.</p><p>Получатели букета: имя, телефон и адрес, которые указал покупатель, — только чтобы доставить букет.</p>' +
+      '<h3>3. Основания</h3><p>Согласие покупателя (п. 1 ч. 1 ст. 6 152-ФЗ); исполнение договора, выгодоприобретателем по которому является получатель (п. 5 ч. 1 ст. 6); обязанности по законодательству о применении контрольно-кассовой техники.</p>' +
+      '<h3>4. Как обрабатываем</h3><p>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача курьеру для доставки, блокирование, удаление и уничтожение — с использованием средств автоматизации и без них.</p><p>Запись, систематизация, накопление, хранение, уточнение и извлечение данных граждан РФ ведутся с использованием баз данных, находящихся в России (ч. 5 ст. 18 152-ФЗ). Трансграничная передача не осуществляется.</p>' +
+      '<h3>5. Сроки</h3><p>Данные хранятся, пока нужны для исполнения заказа и обязанностей, установленных законом, либо до отзыва согласия, затем уничтожаются в течение 30 дней.</p>' +
+      '<h3>6. Куки и аналитика</h3><p>Сайт не использует файлы куки (cookie), счётчики и сервисы веб-аналитики, а также не загружает шрифты и скрипты с иностранных серверов.</p>' +
+      '<h3>7. Ваши права</h3><p>Вы можете узнать, какие ваши данные мы обрабатываем, потребовать их уточнения, блокирования или уничтожения и отозвать согласие — написав на info@ваш-сайт.рф или по адресу мастерской. Отвечаем в течение 10 рабочих дней (ст. 20 152-ФЗ). Вы также вправе обжаловать действия оператора в Роскомнадзоре или в суде.</p>' +
+      '<h3>8. Защита данных</h3><p>Оператор принимает правовые, организационные и технические меры защиты (ст. 18.1 и 19 152-ФЗ): ограничивает доступ к данным и назначает ответственного за их обработку.</p><p>Редакция от 26.11.2026.</p>'],
+    consent: ['Согласие на обработку персональных данных', TPL +
+      '<p>Я, свободно, своей волей и в своём интересе, даю согласие ' + SELLER + ', адрес: Москва, Цветочный бульвар, 7, на обработку моих персональных данных на следующих условиях.</p>' +
+      '<p><b>Данные:</b> имя, номер телефона, адрес доставки, комментарий к заказу.</p>' +
+      '<p><b>Цель:</b> оформление и исполнение заказа, связь со мной по заказу, направление кассового чека.</p>' +
+      '<p><b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача курьеру для доставки, блокирование, удаление и уничтожение — с использованием средств автоматизации и без них.</p>' +
+      '<p><b>Срок:</b> до достижения целей обработки или до отзыва согласия.</p>' +
+      '<p><b>Отзыв:</b> согласие можно отозвать в любой момент, написав на info@ваш-сайт.рф или по адресу оператора (ч. 2 ст. 9 152-ФЗ).</p>' +
+      '<p>Согласие даётся отметкой в поле «Даю согласие на обработку персональных данных» при оформлении заказа.</p><p>Редакция от 26.11.2026.</p>']
+  };
+
+  const st = { filter: 'all', fav: {}, cart: [], step: 'cart', b: { p: 3, r: 2, t: 0, d: 2, e: 2 }, wrap: 'kraft', plan: 'week', note: '', seq: 0 };
+  let toastTimer = 0, lastFocus = null;
+  const anyOpen = () => $('drawer').classList.contains('open') || $('docModal').classList.contains('open');
+  const syncLock = () => document.documentElement.classList.toggle('lock', anyOpen());
+
+  /* ---------- Каталог: витрина ---------- */
+  const shelf = $('shelf');
+  function renderChips() {
+    $('filters').innerHTML = OCC.map(o => '<button class="ft" type="button" data-k="' + o[0] + '" aria-pressed="' + (st.filter === o[0]) + '">' + o[1] + '</button>').join('');
+  }
+  function renderCards() {
+    shelf.innerHTML = BQ.filter(b => st.filter === 'all' || b.occ.indexOf(st.filter) >= 0).map(b =>
+      '<article class="item" data-id="' + b.id + '">' +
+        '<div class="ia">' +
+          '<div class="glow" style="background:' + b.bg + '"></div>' +
+          '<div class="art-in" style="color:' + b.wrap + '">' + BACK + b.heads.map(h => head(h, false)).join('') + FRONT(b.ribbon) + '</div>' +
+          (b.badge ? '<span class="badge">' + b.badge + '</span>' : '') +
+          '<button class="ib fav" type="button" data-act="fav" aria-pressed="false" aria-label="В избранное: ' + b.name + '">' + HEART + '</button>' +
+        '</div>' +
+        '<h3>' + b.name + '</h3><p class="mut ds">' + b.desc + '</p>' +
+        '<div class="ir"><span class="price">' + rub(b.price) + '</span><span class="inc" hidden></span>' +
+        '<button class="add" type="button" data-act="add" aria-label="В корзину: ' + b.name + '">' + PLUS + '</button></div>' +
+      '</article>').join('');
+    shelf.scrollLeft = 0;
+    syncCards();
+    syncArrows();
+  }
+  function syncCards() {
+    shelf.querySelectorAll('.item').forEach(el => {
+      const id = el.dataset.id, b = BQ.find(x => x.id === id), inC = st.cart.find(x => x.id === id), on = !!st.fav[id];
+      const fav = el.querySelector('.fav');
+      fav.setAttribute('aria-pressed', on);
+      fav.setAttribute('aria-label', (on ? 'Убрать из избранного: ' : 'В избранное: ') + b.name);
+      const inc = el.querySelector('.inc');
+      inc.hidden = !inC;
+      inc.textContent = inC ? 'в корзине: ' + inC.qty : '';
+      el.querySelector('[data-act="add"]').setAttribute('aria-label', (inC ? 'Добавить ещё один: ' : 'В корзину: ') + b.name);
+    });
+  }
+  function syncArrows() {
+    $('prev').disabled = shelf.scrollLeft < 4;
+    $('next').disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 4;
+  }
+  function shelfStep() {
+    const it = shelf.querySelector('.item');
+    const gap = parseFloat(getComputedStyle(shelf).columnGap) || 24;
+    return it ? it.getBoundingClientRect().width + gap : 300;
+  }
+  function slide(dir) {
+    const n = window.innerWidth < 700 ? 1 : 2;
+    shelf.scrollBy({ left: dir * shelfStep() * n, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  let shelfRaf = 0;
+  shelf.addEventListener('scroll', () => { if (!shelfRaf) shelfRaf = requestAnimationFrame(() => { shelfRaf = 0; syncArrows(); }); }, { passive: true });
+  window.addEventListener('resize', syncArrows);
+  $('prev').addEventListener('click', () => slide(-1));
+  $('next').addEventListener('click', () => slide(1));
+  shelf.addEventListener('keydown', e => {
+    if (e.target !== shelf) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); }
+  });
+  $('filters').addEventListener('click', e => {
+    const btn = e.target.closest('.ft');
+    if (!btn) return;
+    st.filter = btn.dataset.k;
+    renderChips();
+    renderCards();
+  });
+  shelf.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const id = btn.closest('.item').dataset.id, b = BQ.find(x => x.id === id);
+    if (btn.dataset.act === 'fav') { st.fav[id] = !st.fav[id]; syncCards(); }
+    else add({ id: b.id, name: b.name, desc: b.desc, price: b.price, href: b.th, c: b.tc, bg: b.bg });
+  });
+
+  /* ---------- Конструктор ---------- */
+  const grps = {};
+  FL.forEach(f => { const g = document.createElement('div'); g.className = 'grp'; $('grps').appendChild(g); grps[f.k] = g; });
+  $('rows').innerHTML = ORDER.map(k => {
+    const f = byK(k), low = f.name.toLowerCase();
+    return '<div class="row" data-k="' + k + '"><div class="ic" style="color:' + f.cols[0] + '"><svg viewBox="-60 -60 120 120" aria-hidden="true">' + use(f.href) + '</svg></div>' +
+      '<div style="flex:1 1 auto;display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:800">' + f.name + '</span><span class="mut" style="font-size:14px">' + f.unit + '</span></div>' +
+      '<div style="display:flex;align-items:center;gap:4px"><button class="ib l" type="button" data-d="-1" aria-label="Убрать: ' + low + '">' + MINUS + '</button><span class="num">0</span>' +
+      '<button class="ib l" type="button" data-d="1" aria-label="Добавить: ' + low + '">' + PLUS + '</button></div></div>';
+  }).join('');
+  $('wraps').innerHTML = WRAPS.map(w => '<button class="chip" type="button" data-k="' + w.k + '" aria-pressed="false"><span class="sw" aria-hidden="true" style="background:' + w.c + '"></span>' + w.name + (w.price ? ' +' + w.price + ' ₽' : '') + '</button>').join('');
+
+  function builderInfo() {
+    const B = st.b, W = WRAPS.find(w => w.k === st.wrap) || WRAPS[0];
+    const empty = B.p + B.r + B.t + B.d === 0;
+    const sum = empty ? 0 : FL.reduce((a, f) => a + B[f.k] * f.price, 0) + W.price;
+    const comp = ORDER.filter(k => B[k] > 0).map(k => B[k] + ' ' + pl(B[k], byK(k).forms)).join(', ');
+    return { B: B, W: W, empty: empty, sum: sum, comp: comp };
+  }
+  function syncBuilder() {
+    const I = builderInfo();
+    FL.forEach(f => {
+      const g = grps[f.k], n = I.B[f.k];
+      while (g.children.length > n) g.removeChild(g.lastElementChild);
+      while (g.children.length < n) {
+        const i = g.children.length, p = SL[f.k][i];
+        g.insertAdjacentHTML('beforeend', head({ href: f.href, l: p[0], t: p[1], w: p[2], r: p[3], c: f.cols[i % f.cols.length] }, true));
+      }
+    });
+    $('rows').querySelectorAll('.row').forEach(row => {
+      const f = byK(row.dataset.k), n = I.B[f.k];
+      row.querySelector('.num').textContent = n;
+      row.querySelector('[data-d="-1"]').disabled = n <= 0;
+      row.querySelector('[data-d="1"]').disabled = n >= f.max;
+    });
+    $('wraps').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === st.wrap));
+    $('bqBox').style.color = I.W.c;
+    $('bqRib').setAttribute('fill', I.W.rib);
+    const compText = I.empty ? 'Пока ни одного цветка' : I.comp;
+    $('comp').textContent = compText;
+    $('bqBox').setAttribute('aria-label', 'Ваш букет: ' + compText);
+    $('bTotal').textContent = rub(I.sum);
+    $('addCustom').disabled = I.empty;
+    $('bEmptyMsg').hidden = !I.empty;
+  }
+  $('rows').addEventListener('click', e => {
+    const btn = e.target.closest('[data-d]');
+    if (!btn || btn.disabled) return;
+    const k = btn.closest('.row').dataset.k, f = byK(k);
+    st.b[k] = Math.max(0, Math.min(f.max, st.b[k] + Number(btn.dataset.d)));
+    syncBuilder();
+  });
+  $('wraps').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    st.wrap = btn.dataset.k;
+    syncBuilder();
+  });
+  $('note').addEventListener('input', e => {
+    st.note = e.target.value.slice(0, 80);
+    const out = $('noteOut');
+    out.textContent = st.note || 'Ваш текст открытки';
+    out.style.color = st.note ? '#2B1A20' : '#8A6E79';
+  });
+  $('addCustom').addEventListener('click', () => {
+    const I = builderInfo();
+    if (I.empty) return;
+    st.seq += 1;
+    add({ id: 'custom-' + st.seq, name: 'Букет по вашему выбору', desc: I.comp + ', упаковка: ' + I.W.name.toLowerCase() + (st.note ? ', открытка' : ''), price: I.sum, href: '#f-peony', c: '#F39CB2', bg: '#FDECEF' });
+  });
+
+  /* ---------- Подписка ---------- */
+  function syncPlans() {
+    $('plans').innerHTML = Object.keys(PLANS).map(k => '<button class="chip" type="button" data-k="' + k + '" aria-pressed="' + (st.plan === k) + '">' + PLANS[k].name + '</button>').join('');
+    $('planPrice').textContent = rub(PLANS[st.plan].price);
+    $('planNote').textContent = PLANS[st.plan].note;
+  }
+  $('plans').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    st.plan = btn.dataset.k;
+    syncPlans();
+  });
+  $('addPlan').addEventListener('click', () => {
+    const P = PLANS[st.plan];
+    add({ id: 'sub-' + st.plan, name: 'Подписка: ' + P.name.toLowerCase(), desc: P.n, price: P.price, href: '#f-tulip', c: '#F28FA6', bg: '#FDECEF' });
+  });
+
+  /* ---------- Вкладки условий ---------- */
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs [role="tab"]'));
+  function selectTab(t, focus) {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  $('tabs').addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) selectTab(t, false); });
+  $('tabs').addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = -1;
+    if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = tabs.length - 1;
+    if (j >= 0) { e.preventDefault(); selectTab(tabs[j], true); }
+  });
+
+  /* ---------- Документы ---------- */
+  function openDoc(key) {
+    const d = DOCS[key];
+    if (!d) return;
+    lastFocus = document.activeElement;
+    $('docTitle').textContent = d[0];
+    $('docBody').innerHTML = d[1];
+    $('docBody').scrollTop = 0;
+    $('docModal').classList.add('open');
+    syncLock();
+    setTimeout(() => { try { $('docClose').focus({ preventScroll: true }); } catch (err) {} }, 60);
+  }
+  function closeDoc() {
+    $('docModal').classList.remove('open');
+    syncLock();
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-doc]');
+    if (b) { e.preventDefault(); openDoc(b.dataset.doc); }
+  });
+  $('docClose').addEventListener('click', closeDoc);
+  $('docModal').addEventListener('click', e => { if (e.target === $('docModal')) closeDoc(); });
+
+  /* ---------- Корзина ---------- */
+  function add(it) {
+    const i = st.cart.findIndex(x => x.id === it.id);
+    if (i >= 0) st.cart[i].qty += 1;
+    else st.cart.push(Object.assign({}, it, { qty: 1 }));
+    if (st.step === 'done') st.step = 'cart';
+    syncCart();
+    syncCards();
+    $('toastText').textContent = '«' + it.name + '» в корзине';
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
+  }
+  function setQty(id, d) {
+    st.cart = st.cart.map(x => x.id === id ? Object.assign({}, x, { qty: x.qty + d }) : x).filter(x => x.qty > 0);
+    syncCart();
+    syncCards();
+  }
+  function syncCart() {
+    const cart = st.cart;
+    const count = cart.reduce((a, x) => a + x.qty, 0);
+    const sub = cart.reduce((a, x) => a + x.qty * x.price, 0);
+    const deliv = sub === 0 || sub >= 5000 ? 0 : 390;
+    const left = Math.max(0, 5000 - sub);
+    const isCart = st.step === 'cart';
+    $('cartCount').hidden = !count;
+    $('cartCount').textContent = count;
+    $('cartBtn').setAttribute('aria-label', count ? 'Корзина: ' + count + ' ' + pl(count, ['товар', 'товара', 'товаров']) : 'Корзина');
+    $('dTitle').textContent = st.step === 'form' ? 'Оформление' : st.step === 'done' ? 'Заказ принят' : 'Корзина';
+    $('vEmpty').hidden = !(isCart && !cart.length);
+    $('items').hidden = !(isCart && cart.length);
+    $('dFoot').hidden = !(isCart && cart.length);
+    $('orderForm').hidden = st.step !== 'form';
+    $('vDone').hidden = st.step !== 'done';
+    $('items').innerHTML = cart.map(x =>
+      '<div class="it" data-id="' + esc(x.id) + '">' +
+        '<div class="th" style="background:' + x.bg + ';color:' + x.c + '"><svg viewBox="-60 -60 120 120" aria-hidden="true">' + use(x.href) + '</svg></div>' +
+        '<div style="flex:1 1 auto;display:flex;flex-direction:column;gap:6px">' +
+          '<div class="line"><b style="white-space:normal;line-height:1.3">' + esc(x.name) + '</b><b>' + rub(x.price * x.qty) + '</b></div>' +
+          '<span class="mut" style="font-size:14px;line-height:1.35">' + esc(x.desc) + '</span>' +
+          '<div style="display:flex;align-items:center;gap:6px">' +
+            '<button class="ib l" type="button" data-q="-1" aria-label="' + (x.qty > 1 ? 'Убрать один' : 'Удалить из корзины') + '">' + MINUS + '</button>' +
+            '<span class="num">' + x.qty + '</span>' +
+            '<button class="ib l" type="button" data-q="1" aria-label="Добавить ещё один">' + PLUS + '</button>' +
+            '<button class="del" type="button" data-q="del">Удалить</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>').join('');
+    $('freeText').textContent = left > 0 ? 'До бесплатной доставки осталось ' + rub(left) : 'Доставка по Москве бесплатно';
+    $('barFill').style.transform = 'scaleX(' + Math.min(1, sub / 5000) + ')';
+    $('subStr').textContent = rub(sub);
+    $('delivStr').textContent = deliv ? rub(deliv) : 'бесплатно';
+    $('totalStr').textContent = rub(sub + deliv);
+    $('fTotal').textContent = rub(sub + deliv);
+  }
+  $('items').addEventListener('click', e => {
+    const btn = e.target.closest('[data-q]');
+    if (!btn) return;
+    const id = btn.closest('.it').dataset.id, x = st.cart.find(c => c.id === id);
+    if (!x) return;
+    setQty(id, btn.dataset.q === 'del' ? -x.qty : Number(btn.dataset.q));
+  });
+  function openCart() {
+    if (st.step === 'done') st.step = 'cart';
+    syncCart();
+    $('toast').classList.remove('show');
+    $('drawer').classList.add('open');
+    $('veil').classList.add('open');
+    syncLock();
+    setTimeout(() => { try { $('dClose').focus({ preventScroll: true }); } catch (err) {} }, 60);
+  }
+  function closeCart() {
+    $('drawer').classList.remove('open');
+    $('veil').classList.remove('open');
+    syncLock();
+  }
+  $('cartBtn').addEventListener('click', openCart);
+  $('toastOpen').addEventListener('click', openCart);
+  $('dClose').addEventListener('click', closeCart);
+  $('veil').addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('docModal').classList.contains('open')) closeDoc();
+    else if ($('drawer').classList.contains('open')) closeCart();
+  });
+  $('toCheckout').addEventListener('click', () => { st.step = 'form'; syncCart(); });
+  $('backToCart').addEventListener('click', () => { st.step = 'cart'; syncCart(); });
+  $('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = String(new FormData(e.currentTarget).get('name') || '').trim();
+    const d = new Date();
+    const no = 'П-' + String(d.getDate()).padStart(2, '0') + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(Math.floor(100 + Math.random() * 900));
+    $('doneTitle').textContent = name ? 'Спасибо, ' + name + '!' : 'Спасибо!';
+    $('orderNo').textContent = no;
+    st.cart = [];
+    st.step = 'done';
+    e.currentTarget.reset();
+    syncCart();
+    syncCards();
+  });
+  $('finish').addEventListener('click', () => { st.step = 'cart'; syncCart(); closeCart(); });
+
+  /* Плавная прокрутка к разделам без изменения адреса страницы */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    if ($('drawer').contains(a)) closeCart();
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  renderChips();
+  renderCards();
+  syncBuilder();
+  syncPlans();
+  syncCart();
+}
+</script>
+</body>
+</html>
